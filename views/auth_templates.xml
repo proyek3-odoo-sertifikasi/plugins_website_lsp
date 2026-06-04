@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Customize Login Page -->
+    <template id="login_inherit" inherit_id="web.login" name="LSP Login Custom">
+        <!-- Add modern card layout styling to the login form -->
+        <xpath expr="//form" position="attributes">
+            <attribute name="class">oe_login_form card shadow-sm border-0 rounded-lg p-4 bg-white</attribute>
+        </xpath>
+        
+        <!-- Add a beautiful header inside the login form -->
+        <xpath expr="//form/div[1]" position="before">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-primary" style="letter-spacing: -0.5px;">Portal Asesi LSP</h3>
+                <p class="text-muted small">Masuk untuk mengakses layanan sertifikasi</p>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

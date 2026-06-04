@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="student_document_template" name="Upload Dokumen Persyaratan Asesi">
+        <t t-call="website.layout">
+            <div class="lsp-portal-wrapper container mt-5 mb-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+                        <!-- Progress Bar -->
+                        <t t-call="plugins_website_lsp.lsp_progress_bar"/>
+
+                        <!-- Top Header -->
+                        <div class="text-center mb-5 mt-4">
+                            <h2 class="fw-bold text-primary" style="color: #1e3a8a !important; letter-spacing: -0.5px;">Portal Unggah Dokumen Persyaratan</h2>
+                            <p class="text-muted">Lengkapi dokumen persyaratan umum dan unggah bukti Asesmen Mandiri Anda di bawah ini</p>
+                        </div>
+
+                        <!-- Alert Messages -->
+                        <t t-if="errors">
+                            <div class="alert alert-danger shadow-sm border-0 rounded-lg p-3 mb-4" role="alert">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa fa-exclamation-circle fa-lg me-2"></i>
+                                    <strong>Periksa kembali data upload:</strong>
+                                </div>
+                                <ul class="mb-0 mt-2 small">
+                                    <t t-foreach="errors" t-as="error">
+                                        <li><t t-esc="error"/></li>
+                                    </t>
+                                </ul>
+                            </div>
+                        </t>
+
+                        <t t-if="success_message">
+                            <div class="alert alert-success shadow-sm border-0 rounded-lg p-3 mb-4 d-flex align-items-center" role="alert">
+                                <i class="fa fa-check-circle fa-lg me-2"></i>
+                                <div>
+                                    <strong>Sukses!</strong> Dokumen persyaratan Anda berhasil disimpan. Tim Admin LSP akan segera memverifikasi berkas Anda.
+                                </div>
+                            </div>
+                        </t>
+
+                        <t t-if="student">
+                            <!-- Info Bar (Asesi Info Card) -->
+                            <div class="card shadow-sm border-0 rounded-lg mb-4 bg-white">
+                                <div class="card-body p-4 d-md-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center mb-3 mb-md-0">
+                                        <div class="bg-light-blue text-primary rounded-circle p-3 d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; background-color: rgba(59, 130, 246, 0.1);">
+                                            <i class="fa fa-user-circle fa-2x"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-0 fw-bold" style="color: #1e3a8a;"><t t-esc="student.full_name"/></h5>
+                                            <span class="text-muted small"><t t-esc="student.email"/></span>
+                                        </div>
+                                    </div>
+                                    <div class="text-md-end">
+                                        <span class="badge rounded-pill bg-light text-dark p-2 border">
+                                            Status Siswa: <span class="fw-bold text-capitalize"><t t-esc="student.state"/></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SECTION: PEMBAYARAN (ACTIVE STEP: BAYAR) -->
+                            <t t-if="active_step == 'bayar'">
+                                <div class="card shadow-sm border-0 rounded-lg mb-4 bg-white border-primary-left" style="border-left: 4px solid #3b82f6;">
+                                    <div class="card-header bg-white border-bottom py-3">
+                                        <h5 class="mb-0 fw-bold text-primary" style="color: #1e3a8a !important;">
+                                            <i class="fa fa-credit-card me-2"></i> Instruksi Pembayaran Sertifikasi
+                                        </h5>
+                                    </div>
+                                    <div class="card-body p-4 p-md-5">
+                                        <div class="alert alert-info border-0 rounded-lg p-3 mb-4">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fa fa-info-circle fa-lg me-2"></i>
+                                                <div class="ms-2">
+                                                    <strong>Dokumen Terverifikasi:</strong> Dokumen persyaratan Anda telah sukses diverifikasi oleh Admin LSP. Silakan lakukan pembayaran tagihan di bawah ini untuk melanjutkan ke penjadwalan ujian.
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="bg-light p-4 rounded-lg border mb-4">
+                                            <h6 class="fw-bold mb-3" style="color: #374151;">Rincian Tagihan:</h6>
+                                            <table class="table table-borderless mb-0">
+                                                <tr>
+                                                    <td class="text-muted py-2" style="width: 200px;">Nomor Sales Order</td>
+                                                    <td class="fw-bold py-2" style="color: #374151;" t-esc="student.sale_order_id.name if student.sale_order_id else '-'"/>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted py-2">Total Biaya</td>
+                                                    <td class="fw-bold py-2 text-primary" style="color: #1d4ed8 !important;">
+                                                        Rp <t t-esc="'{:,}'.format(int(student.sale_order_id.amount_total)) if (student.sale_order_id and student.sale_order_id.amount_total) else '-'"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted py-2">Status Pembayaran</td>
+                                                    <td class="py-2">
+                                                        <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-1">Belum Lunas</span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+
+                                        <h6 class="fw-bold mb-3" style="color: #374151;">Metode Pembayaran Transfer Bank:</h6>
+                                        <p class="text-muted small">Silakan transfer sesuai nominal di atas ke rekening resmi LSP berikut:</p>
+                                        <div class="p-3 bg-light rounded-lg border mb-4">
+                                            <div class="mb-2"><strong>Bank:</strong> Bank Mandiri</div>
+                                            <div class="mb-2"><strong>No. Rekening:</strong> 123-00-0987654-3</div>
+                                            <div><strong>Atas Nama:</strong> LSP Sertifikasi Indonesia</div>
+                                        </div>
+                                        <p class="text-muted small mb-0"><i class="fa fa-clock-o me-1"></i> Setelah pembayaran Anda diverifikasi oleh keuangan/sistem, halaman ini akan otomatis dialihkan ke status berikutnya.</p>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <!-- Main Submission Form -->
+                            <form t-else="" method="POST" action="/my/registrasi/dokumen/submit" enctype="multipart/form-data">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                <!-- SECTION 1: DOKUMEN PERSYARATAN UMUM -->
+                                <div class="card shadow-sm border-0 rounded-lg mb-4 bg-white">
+                                    <div class="card-header bg-white border-bottom py-3">
+                                        <h5 class="mb-0 fw-bold text-primary" style="color: #1e3a8a !important;">
+                                            <i class="fa fa-folder-open me-2"></i> 1. Dokumen Persyaratan Umum
+                                        </h5>
+                                    </div>
+                                    <div class="card-body p-4 p-md-5">
+                                        <t t-foreach="requirements" t-as="req">
+                                            <!-- Exclude asesmen mandiri from this section -->
+                                            <t t-if="req['field'] != 'asesmen_mandiri_file'">
+                                                <div class="mb-4">
+                                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                                        <label class="form-label fw-bold mb-0" style="color: #374151;">
+                                                            <t t-esc="req['label']"/> <span class="text-danger">*</span>
+                                                        </label>
+                                                        <!-- Existing file status badge -->
+                                                        <t t-if="existing_files.get(req['field'])">
+                                                            <span class="badge bg-success-light text-success rounded-pill px-2 py-1 small" style="background-color: rgba(16, 185, 129, 0.1);">
+                                                                <i class="fa fa-check-circle me-1"></i> Terunggah
+                                                            </span>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span class="badge bg-warning-light text-warning rounded-pill px-2 py-1 small" style="background-color: rgba(245, 158, 11, 0.1);">
+                                                                Belum Diunggah
+                                                            </span>
+                                                        </t>
+                                                    </div>
+                                                    
+                                                    <input type="file"
+                                                           class="form-control"
+                                                           t-att-name="req['field']"
+                                                           t-att-accept="req['accept']"/>
+                                                    
+                                                    <div class="d-flex justify-content-between align-items-center mt-1">
+                                                        <span class="form-text text-muted small">Format: <t t-esc="req.get('accept_label', 'PDF')"/> (Maks. 7MB)</span>
+                                                        <t t-if="existing_files.get(req['field'])">
+                                                            <span class="text-muted small text-truncate style-file-name" style="max-width: 280px;" t-att-title="existing_files.get(req['field'])">
+                                                                File: <t t-esc="existing_files.get(req['field'])"/>
+                                                            </span>
+                                                        </t>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </t>
+                                    </div>
+                                </div>
+
+                                <!-- SECTION 2: DOKUMEN ASESMEN MANDIRI (ISOLATED) -->
+                                <div class="card shadow-sm border-0 rounded-lg mb-4 bg-white border-primary-left" style="border-left: 4px solid #3b82f6;">
+                                    <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0 fw-bold text-primary" style="color: #1e3a8a !important;">
+                                            <i class="fa fa-file-text me-2"></i> 2. Formulir &amp; Bukti Asesmen Mandiri
+                                        </h5>
+                                    </div>
+                                    <div class="card-body p-4 p-md-5">
+                                        <!-- Template Download Box -->
+                                        <t t-if="templates">
+                                            <div class="p-3 mb-4 rounded-lg border border-dashed d-flex align-items-center justify-content-between bg-light" style="background-color: #f9fafb; border-style: dashed !important;">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="bg-primary text-white rounded p-2 me-3 d-flex align-items-center justify-content-center" style="background-color: #3b82f6 !important; width: 42px; height: 42px;">
+                                                        <i class="fa fa-cloud-download fa-lg"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="mb-0 fw-bold" style="color: #374151;">Unduh Template Asesmen Mandiri</h6>
+                                                        <p class="text-muted small mb-0">Isi formulir asesmen mandiri secara lengkap terlebih dahulu</p>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <t t-foreach="templates" t-as="tfile">
+                                                        <a t-att-href="'/my/registrasi/dokumen/template/%s' % tfile" class="btn btn-sm btn-outline-primary fw-semibold px-3 rounded-pill">
+                                                            <i class="fa fa-download me-1"></i> Unduh PDF
+                                                        </a>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </t>
+
+                                        <!-- Asesmen Mandiri Upload field -->
+                                        <t t-foreach="requirements" t-as="req">
+                                            <t t-if="req['field'] == 'asesmen_mandiri_file'">
+                                                <div class="mb-2">
+                                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                                        <label class="form-label fw-bold mb-0" style="color: #374151;">
+                                                            <t t-esc="req['label']"/> <span class="text-danger">*</span>
+                                                        </label>
+                                                        <!-- Existing file status badge -->
+                                                        <t t-if="existing_files.get(req['field'])">
+                                                            <span class="badge bg-success-light text-success rounded-pill px-2 py-1 small" style="background-color: rgba(16, 185, 129, 0.1);">
+                                                                <i class="fa fa-check-circle me-1"></i> Terunggah
+                                                            </span>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span class="badge bg-warning-light text-warning rounded-pill px-2 py-1 small" style="background-color: rgba(245, 158, 11, 0.1);">
+                                                                Belum Diunggah
+                                                            </span>
+                                                        </t>
+                                                    </div>
+                                                    
+                                                    <input type="file"
+                                                           class="form-control"
+                                                           t-att-name="req['field']"
+                                                           t-att-accept="req['accept']"/>
+                                                    
+                                                    <div class="d-flex justify-content-between align-items-center mt-1">
+                                                        <span class="form-text text-muted small">Format: <t t-esc="req.get('accept_label', 'PDF')"/> (Maks. 7MB)</span>
+                                                        <t t-if="existing_files.get(req['field'])">
+                                                            <span class="text-muted small text-truncate style-file-name" style="max-width: 280px;" t-att-title="existing_files.get(req['field'])">
+                                                                File: <t t-esc="existing_files.get(req['field'])"/>
+                                                            </span>
+                                                        </t>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </t>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="d-flex gap-3 mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg flex-grow-1" style="background-color: #1d4ed8 !important; border-color: #1d4ed8 !important;">
+                                        <i class="fa fa-save me-1"></i> Simpan Dokumen
+                                    </button>
+                                </div>
+                            </form>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

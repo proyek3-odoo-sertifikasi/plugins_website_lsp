@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Progress Bar Template -->
+    <template id="lsp_progress_bar" name="LSP Progress Bar">
+        <div class="lsp-progress-container mb-5">
+            <div class="lsp-progress-steps">
+                <div t-attf-class="lsp-step #{'active' if active_step == 'daftar' else ''} #{'completed' if active_step in ['syarat', 'bayar', 'ujian', 'hasil'] else ''}">
+                    <div class="lsp-step-icon">
+                        <t t-if="active_step in ['syarat', 'bayar', 'ujian', 'hasil']">✓</t>
+                        <t t-else="">1</t>
+                    </div>
+                    <div class="lsp-step-label">Daftar</div>
+                </div>
+                <div t-attf-class="lsp-step #{'active' if active_step == 'syarat' else ''} #{'completed' if active_step in ['bayar', 'ujian', 'hasil'] else ''}">
+                    <div class="lsp-step-icon">
+                        <t t-if="active_step in ['bayar', 'ujian', 'hasil']">✓</t>
+                        <t t-else="">2</t>
+                    </div>
+                    <div class="lsp-step-label">Syarat</div>
+                </div>
+                <div t-attf-class="lsp-step #{'active' if active_step == 'bayar' else ''} #{'completed' if active_step in ['ujian', 'hasil'] else ''}">
+                    <div class="lsp-step-icon">
+                        <t t-if="active_step in ['ujian', 'hasil']">✓</t>
+                        <t t-else="">3</t>
+                    </div>
+                    <div class="lsp-step-label">Bayar</div>
+                </div>
+                <div t-attf-class="lsp-step #{'active' if active_step == 'ujian' else ''} #{'completed' if active_step in ['hasil'] else ''}">
+                    <div class="lsp-step-icon">
+                        <t t-if="active_step in ['hasil']">✓</t>
+                        <t t-else="">4</t>
+                    </div>
+                    <div class="lsp-step-label">Ujian</div>
+                </div>
+                <div t-attf-class="lsp-step #{'active' if active_step == 'hasil' else ''} #{'completed' if certificate else ''}">
+                     <div class="lsp-step-icon">
+                         <t t-if="certificate">✓</t>
+                         <t t-else="">5</t>
+                     </div>
+                     <div class="lsp-step-label">Hasil</div>
+                 </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Portal Ujian Page -->
+    <template id="portal_ujian_template" name="Jadwal Ujian Asesi">
+        <t t-call="website.layout">
+            <div class="lsp-portal-wrapper container mt-4 mb-5">
+                <!-- Progress Bar call -->
+                <t t-call="plugins_website_lsp.lsp_progress_bar"/>
+
+                <div class="card shadow-sm border-0 rounded-lg p-4 bg-white mt-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary-light text-primary rounded p-2 me-3" style="background-color: rgba(59, 130, 246, 0.1);">
+                            <i class="fa fa-calendar fa-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-0 fw-bold" style="color: #1e3a8a;">Ujian Terjadwal</h4>
+                            <p class="text-muted small mb-0">Perhatikan baik-baik tanggal dan waktu ujian Anda. Tombol Mulai Ujian akan aktif saat waktu ujian tiba.</p>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-7 mb-4 mb-md-0">
+                            <div class="card border rounded-lg bg-light h-100">
+                                <div class="card-header bg-primary text-white py-3" style="background-color: #1e3a8a !important;">
+                                    <h6 class="mb-0 fw-bold">Informasi Jadwal Ujian</h6>
+                                </div>
+                                <div class="card-body p-4">
+                                    <t t-if="is_scheduled">
+                                        <table class="table table-borderless mb-0">
+                                            <tr>
+                                                <td class="text-muted py-2" style="width: 200px;">Skema Sertifikasi</td>
+                                                <td class="fw-bold py-2" style="color: #374151;" t-esc="skema"/>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted py-2">Tanggal Ujian</td>
+                                                <td class="fw-bold py-2" style="color: #374151;" t-esc="tanggal_display"/>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted py-2">Sesi Waktu</td>
+                                                <td class="fw-semibold py-2" style="color: #374151;" t-esc="waktu_display"/>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted py-2">Lokasi (Ruangan)</td>
+                                                <td class="fw-semibold py-2 text-primary" style="color: #1d4ed8 !important;" t-esc="ruangan"/>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted py-2">Asesor Penguji</td>
+                                                <td class="py-2" style="color: #374151;" t-esc="asesor_name"/>
+                                            </tr>
+                                        </table>
+                                        <div class="mt-4 pt-3 border-top">
+                                            <h6 class="fw-bold mb-2">Instruksi:</h6>
+                                            <p class="text-muted small mb-0">Harap hadir di lokasi ujian 15 menit sebelum sesi waktu Anda dimulai dengan membawa kartu identitas.</p>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="text-center py-5 text-muted">
+                                            <i class="fa fa-clock-o fa-2x mb-3 text-warning"></i>
+                                            <h6 class="fw-bold text-dark">Penjadwalan Sedang Diproses</h6>
+                                            <p class="mb-0 small px-3">Pembayaran Anda telah diverifikasi. Admin LSP sedang mengatur penugasan asesor dan jadwal waktu ujian Anda. Informasi lengkap akan segera diperbarui di halaman ini.</p>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <div class="card border rounded-lg bg-light text-center h-100 d-flex flex-column justify-content-center p-4">
+                                <div class="py-4">
+                                    <div class="mb-3 text-muted">
+                                        <i class="fa fa-laptop fa-4x text-blue" style="color: #3b82f6;"></i>
+                                    </div>
+                                    <t t-if="is_exam_time">
+                                        <h5 class="fw-bold text-success mb-3">Ujian Sedang Berlangsung</h5>
+                                        <a t-att-href="survey_url" class="btn btn-success btn-lg px-4 rounded-pill fw-semibold shadow-sm">
+                                            Mulai Sertifikasi
+                                        </a>
+                                    </t>
+                                    <t t-else="">
+                                        <h5 class="fw-bold text-muted mb-3">Belum Waktunya Ujian</h5>
+                                        <button class="btn btn-secondary btn-lg px-4 rounded-pill fw-semibold" disabled="disabled">
+                                            Mulai Sertifikasi
+                                        </button>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Portal Hasil Page -->
+    <template id="portal_hasil_template" name="Hasil Ujian Asesi">
+        <t t-call="website.layout">
+            <div class="lsp-portal-wrapper container mt-4 mb-5">
+                <!-- Progress Bar call -->
+                <t t-call="plugins_website_lsp.lsp_progress_bar"/>
+
+                <div class="card shadow-sm border-0 rounded-lg p-4 bg-white mt-2 text-center">
+                    <div class="py-2" style="max-width: 700px; margin: 0 auto;">
+                        <t t-if="is_assessed">
+                            <t t-if="result_status == 'kompeten'">
+                                <div class="mb-4 text-success">
+                                    <i class="fa fa-check-circle fa-4x"></i>
+                                </div>
+                                <h3 class="fw-bold text-success mb-4" style="color: #10b981 !important;">Selamat, Anda Kompeten!</h3>
+                                
+                                <!-- Premium Certificate Preview Card -->
+                                <div class="card shadow-sm border rounded-lg text-start bg-white p-4 mb-4 mx-auto" style="max-width: 650px; border-top: 4px solid #10b981 !important;">
+                                    <div class="text-center border-bottom pb-3 mb-3">
+                                        <h5 class="fw-bold text-dark mb-1">SERTIFIKAT KOMPETENSI</h5>
+                                        <p class="text-muted small mb-0">No. Sertifikat: <span class="fw-bold" t-esc="certificate.nomor_sertifikat"/></p>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-sm-4 text-muted small">Nama Lengkap</div>
+                                        <div class="col-sm-8 fw-bold" t-esc="student.full_name"/>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-sm-4 text-muted small">NIK / No. Reg</div>
+                                        <div class="col-sm-8" t-esc="student.nik"/>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-sm-4 text-muted small">Skema Sertifikasi</div>
+                                        <div class="col-sm-8 fw-bold text-primary" t-esc="certificate.skema_id.name"/>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-sm-4 text-muted small">Masa Berlaku</div>
+                                        <div class="col-sm-8 small">
+                                            <span t-field="certificate.tanggal_terbit"/> s/d <span t-field="certificate.tanggal_kadaluarsa"/>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Unit Kompetensi Table -->
+                                    <div class="mt-4">
+                                        <h6 class="fw-bold text-dark small mb-2"><i class="fa fa-list-ul me-1"></i> Nilai per Unit Kompetensi:</h6>
+                                        <table class="table table-sm table-bordered mb-0" style="font-size: 0.8rem;">
+                                            <thead>
+                                                <tr class="table-light">
+                                                    <th>Kode Unit</th>
+                                                    <th>Unit Kompetensi</th>
+                                                    <th class="text-center">Nilai</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="assessment.unit_line_ids" t-as="unit">
+                                                    <tr>
+                                                        <td t-esc="unit.unit_code or '-'"/>
+                                                        <td t-esc="unit.page_id.title"/>
+                                                        <td class="text-center fw-bold" t-esc="unit.nilai"/>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <!-- QR Code and download -->
+                                    <div class="d-flex align-items-center justify-content-between mt-4 pt-3 border-top">
+                                        <div t-if="certificate.qr_code" class="text-center">
+                                            <img t-att-src="image_data_uri(certificate.qr_code)" alt="QR Verification" style="max-height: 80px; width: auto;"/>
+                                            <div class="text-muted" style="font-size: 0.65rem; margin-top: 4px;">Verifikasi Digital</div>
+                                        </div>
+                                        <div>
+                                            <a t-attf-href="/report/pdf/plugins_sertifikat.action_report_lsp_sertifikat/#{certificate.id}" class="btn btn-primary fw-semibold px-4 rounded-pill shadow-sm" style="background-color: #1d4ed8 !important; border-color: #1d4ed8 !important;">
+                                                <i class="fa fa-download me-1"></i> Unduh Sertifikat (PDF)
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div class="mb-4 text-danger">
+                                    <i class="fa fa-times-circle fa-5x"></i>
+                                </div>
+                                <h3 class="fw-bold text-danger" style="color: #ef4444 !important;">Dinyatakan Belum Kompeten</h3>
+                                <p class="text-muted mt-3">Mohon maaf, Anda dinyatakan **BELUM KOMPETEN** pada ujian sertifikasi kali ini. Silakan hubungi admin LSP untuk informasi jadwal remedial atau pengajuan ulang.</p>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <div class="mb-4 text-warning">
+                                <i class="fa fa-clock-o fa-5x" style="color: #f59e0b;"></i>
+                            </div>
+                            <h3 class="fw-bold text-warning" style="color: #f59e0b !important;">Menunggu Penilaian</h3>
+                            <p class="text-muted mt-3">Ujian Anda telah selesai dilaksanakan. Lembar jawaban dan bukti asesi sedang dalam proses penilaian oleh Tim Asesor LSP. Hasil evaluasi akan terbit di halaman ini.</p>
+                        </t>
+
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

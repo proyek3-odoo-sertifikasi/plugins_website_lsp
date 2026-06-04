@@ -1,0 +1,283 @@
+/* Custom Styles for LSP Portal Login & Signup */
+
+body.o_home_menu_background,
+body.o_web_client {
+    background-color: #f3f4f6 !important;
+}
+
+/* Center and style the login/signup container layout */
+.oe_login_form,
+.oe_signup_form {
+    max-width: 440px;
+    margin: 40px auto;
+    border-radius: 12px !important;
+    border: none !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
+    background: #ffffff;
+}
+
+.oe_signup_form_large {
+    max-width: 800px;
+    margin: 40px auto;
+    border-radius: 12px !important;
+    border: none !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
+    background: #ffffff;
+}
+
+/* Header typography */
+.oe_login_form h3,
+.oe_signup_form h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1e3a8a !important; /* Deep Navy Blue for professional feel */
+}
+
+/* Input Fields styling */
+.oe_login_form .form-control,
+.oe_signup_form .form-control {
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.oe_login_form .form-control:focus,
+.oe_signup_form .form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Primary Action Buttons */
+.oe_login_form button[type="submit"],
+.oe_signup_form button[type="submit"] {
+    background-color: #1d4ed8 !important; /* Premium Blue */
+    border-color: #1d4ed8 !important;
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+}
+
+.oe_login_form button[type="submit"]:hover,
+.oe_signup_form button[type="submit"]:hover {
+    background-color: #1e40af !important;
+    border-color: #1e40af !important;
+}
+
+/* Adjust secondary links */
+.oe_login_form a,
+.oe_signup_form a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.oe_login_form a:hover,
+.oe_signup_form a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* Hide database selection manager links and db fields */
+a[href*="/web/database/manager"],
+a[href*="/web/database/selector"],
+.o_database_list,
+.field-db {
+    display: none !important;
+}
+
+/* Hide website header and footer on Login and Signup pages */
+body:has(.oe_login_form) header,
+body:has(.oe_login_form) footer,
+body:has(.oe_signup_form_large) header,
+body:has(.oe_signup_form_large) footer {
+    display: none !important;
+}
+
+/* ========================================= */
+/* PROGRESS BAR STYLING                      */
+/* ========================================= */
+.lsp-progress-container {
+    padding: 20px 0;
+}
+.lsp-progress-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+.lsp-progress-steps::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #e5e7eb;
+    z-index: 1;
+}
+.lsp-step {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.lsp-step-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 3px solid #e5e7eb;
+    color: #9ca3af;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+.lsp-step-label {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6b7280;
+    transition: all 0.3s ease;
+}
+/* Active Step */
+.lsp-step.active .lsp-step-icon {
+    border-color: #1e3a8a;
+    background-color: #1e3a8a;
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.15);
+}
+.lsp-step.active .lsp-step-label {
+    color: #1e3a8a;
+    font-weight: 700;
+}
+/* Completed Step */
+.lsp-step.completed .lsp-step-icon {
+    border-color: #10b981;
+    background-color: #10b981;
+    color: #ffffff;
+}
+.lsp-step.completed .lsp-step-label {
+    color: #10b981;
+}
+
+/* ========================================= */
+/* HEADER & FOOTER CUSTOMIZATION             */
+/* ========================================= */
+header#top,
+header.navbar,
+.o_header_standard {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+header#top .nav-link,
+header.navbar .nav-link {
+    color: #374151 !important;
+    font-weight: 500 !important;
+    transition: color 0.15s ease;
+}
+
+header#top .nav-link:hover,
+header.navbar .nav-link:hover {
+    color: #1d4ed8 !important;
+}
+
+/* Hide Default Odoo Header Elements (Phone, Search, Contact Button) for Asesi Portal focus */
+header#top a[href^="tel:"],
+header#top .o_header_phone,
+header#top .fa-phone,
+header#top .o_header_search,
+header#top .o_searchbar_form,
+header#top .nav-item:has(a[href*="/contactus"]),
+header#top a[href*="/contactus"],
+header#top .btn-primary:has(span:contains("Contact")),
+header#top a:has(span:contains("Contact Us")),
+header.navbar .btn-primary[href*="/contact"],
+header.navbar a[href*="/contactus"] {
+    display: none !important;
+}
+
+/* Premium Dark Footer overriding all default layout grids */
+#footer,
+.o_footer,
+footer {
+    background-color: #111827 !important; /* Premium dark background */
+    color: #e5e7eb !important;
+    padding-top: 40px !important;
+    border-top: none !important;
+}
+
+#footer a,
+.o_footer a,
+footer a {
+    color: #9ca3af !important;
+    transition: color 0.15s ease;
+}
+
+#footer a:hover,
+.o_footer a:hover,
+footer a:hover {
+    color: #ffffff !important;
+    text-decoration: none;
+}
+
+#footer h5, #footer h6, #footer strong,
+.o_footer h5, .o_footer h6, .o_footer strong,
+footer h5, footer h6, footer strong {
+    color: #ffffff !important;
+}
+
+/* Hide Default Odoo branding link & clean footer copyright bar */
+.o_brand_promotion, 
+.o_footer_copyright,
+footer .o_footer_copyright,
+#footer .o_footer_copyright {
+    display: none !important;
+}
+
+/* ========================================= */
+/* MINIMALIST HEADER & HIDE FOOTER FOR PORTAL */
+/* ========================================= */
+
+/* 1. Hide the entire footer on portal pages */
+body:has(.lsp-portal-wrapper) footer,
+body:has(.lsp-portal-wrapper) #footer {
+    display: none !important;
+}
+
+/* 2. Hide irrelevant header menu links (Home, Contact, custom menus) */
+body:has(.lsp-portal-wrapper) header .navbar-nav > li:not(.o_user_menu):not(:has(a[href*="/logout"])) {
+    display: none !important;
+}
+
+/* 3. Hide search components in header */
+body:has(.lsp-portal-wrapper) header .o_searchbar_form,
+body:has(.lsp-portal-wrapper) header .o_header_search,
+body:has(.lsp-portal-wrapper) header .dropdown:has(.fa-search),
+body:has(.lsp-portal-wrapper) header .o_ws_search,
+body:has(.lsp-portal-wrapper) header .o_nav_item_search_dropdown,
+body:has(.lsp-portal-wrapper) header li:has(.fa-search) {
+    display: none !important;
+}
+
+/* 4. Hide phone/contact elements in header */
+body:has(.lsp-portal-wrapper) header a[href^="tel:"],
+body:has(.lsp-portal-wrapper) header .o_header_phone,
+body:has(.lsp-portal-wrapper) header li:has(a[href^="tel:"]),
+body:has(.lsp-portal-wrapper) header .o_header_text_element {
+    display: none !important;
+}
+
+
+
