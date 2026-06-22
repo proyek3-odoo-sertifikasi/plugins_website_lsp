@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- 1. Buka kunci noupdate untuk base.main_company -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'base'), ('name', '=', 'main_company')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+
+        <!-- 2. Update company name and logo -->
+        <record id="base.main_company" model="res.company">
+            <field name="name">Badan Nasional Sertifikasi Profesi (BNSP)</field>
+            <field name="logo" type="base64" file="plugins_website_lsp/static/src/img/bnsp.png"/>
+        </record>
+
+        <!-- 3. Kunci kembali noupdate -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'base'), ('name', '=', 'main_company')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+        
+        <!-- 4. Update Website Specific Settings untuk Free Signup -->
+        <function model="website" name="write">
+            <value model="website" search="[]"/>
+            <value eval="{'auth_signup_uninvited': 'b2c'}"/>
+        </function>
+    </data>
+</odoo>

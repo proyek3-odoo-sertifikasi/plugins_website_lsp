@@ -279,5 +279,40 @@ body:has(.lsp-portal-wrapper) header .o_header_text_element {
     display: none !important;
 }
 
+/* ========================================= */
+/* MODAL & SURVEY BUTTON CUSTOMIZATION       */
+/* ========================================= */
 
+/* Styling standard Odoo modals and survey confirmation dialogs */
+.modal-content .btn-primary {
+    background-color: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    padding: 8px 20px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+}
 
+.modal-content .btn-primary:hover {
+    background-color: #1e40af !important;
+    border-color: #1e40af !important;
+}
+
+.modal-content .btn-secondary,
+.modal-content .btn-light {
+    background-color: #f3f4f6 !important;
+    border-color: #d1d5db !important;
+    color: #374151 !important;
+    padding: 8px 20px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+}
+
+.modal-content .btn-secondary:hover,
+.modal-content .btn-light:hover {
+    background-color: #e5e7eb !important;
+    border-color: #9ca3af !important;
+    color: #111827 !important;
+}

@@ -68,45 +68,57 @@
                                         </h5>
                                     </div>
                                     <div class="card-body p-4 p-md-5">
-                                        <div class="alert alert-info border-0 rounded-lg p-3 mb-4">
-                                            <div class="d-flex align-items-center">
-                                                <i class="fa fa-info-circle fa-lg me-2"></i>
-                                                <div class="ms-2">
-                                                    <strong>Dokumen Terverifikasi:</strong> Dokumen persyaratan Anda telah sukses diverifikasi oleh Admin LSP. Silakan lakukan pembayaran tagihan di bawah ini untuk melanjutkan ke penjadwalan ujian.
+                                        <t t-if="student.school == 'smk_negeri_1_rembang'">
+                                            <div class="alert alert-success border-0 rounded-lg p-3 mb-4">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fa fa-check-circle fa-lg me-2"></i>
+                                                    <div class="ms-2">
+                                                        <strong>Dokumen Terverifikasi:</strong> Dokumen persyaratan Anda telah sukses diverifikasi oleh Admin LSP. Karena Anda adalah asesi internal, Anda <strong>tidak dikenakan biaya pendaftaran (Gratis)</strong>. Silakan menunggu panitia menetapkan jadwal ujian Anda.
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </t>
+                                        <t t-else="">
+                                            <div class="alert alert-info border-0 rounded-lg p-3 mb-4">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fa fa-info-circle fa-lg me-2"></i>
+                                                    <div class="ms-2">
+                                                        <strong>Dokumen Terverifikasi:</strong> Dokumen persyaratan Anda telah sukses diverifikasi oleh Admin LSP. Silakan lakukan pembayaran tagihan di bawah ini dan <strong>berikan bukti pendaftaran ke panitia</strong>. Lalu tunggu pembayaran diverifikasi.
+                                                    </div>
+                                                </div>
+                                            </div>
 
-                                        <div class="bg-light p-4 rounded-lg border mb-4">
-                                            <h6 class="fw-bold mb-3" style="color: #374151;">Rincian Tagihan:</h6>
-                                            <table class="table table-borderless mb-0">
-                                                <tr>
-                                                    <td class="text-muted py-2" style="width: 200px;">Nomor Sales Order</td>
-                                                    <td class="fw-bold py-2" style="color: #374151;" t-esc="student.sale_order_id.name if student.sale_order_id else '-'"/>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-muted py-2">Total Biaya</td>
-                                                    <td class="fw-bold py-2 text-primary" style="color: #1d4ed8 !important;">
-                                                        Rp <t t-esc="'{:,}'.format(int(student.sale_order_id.amount_total)) if (student.sale_order_id and student.sale_order_id.amount_total) else '-'"/>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-muted py-2">Status Pembayaran</td>
-                                                    <td class="py-2">
-                                                        <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-1">Belum Lunas</span>
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        </div>
+                                            <div class="bg-light p-4 rounded-lg border mb-4">
+                                                <h6 class="fw-bold mb-3" style="color: #374151;">Rincian Tagihan:</h6>
+                                                <table class="table table-borderless mb-0">
+                                                    <tr>
+                                                        <td class="text-muted py-2" style="width: 200px;">Nomor Sales Order</td>
+                                                        <td class="fw-bold py-2" style="color: #374151;" t-esc="student.sale_order_id.name if student.sale_order_id else '-'"/>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-muted py-2">Total Biaya</td>
+                                                        <td class="fw-bold py-2 text-primary" style="color: #1d4ed8 !important;">
+                                                            Rp <t t-esc="'{:,}'.format(int(student.sale_order_id.amount_total)) if (student.sale_order_id and student.sale_order_id.amount_total) else '-'"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-muted py-2">Status Pembayaran</td>
+                                                        <td class="py-2">
+                                                            <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-1">Belum Lunas</span>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
 
-                                        <h6 class="fw-bold mb-3" style="color: #374151;">Metode Pembayaran Transfer Bank:</h6>
-                                        <p class="text-muted small">Silakan transfer sesuai nominal di atas ke rekening resmi LSP berikut:</p>
-                                        <div class="p-3 bg-light rounded-lg border mb-4">
-                                            <div class="mb-2"><strong>Bank:</strong> Bank Mandiri</div>
-                                            <div class="mb-2"><strong>No. Rekening:</strong> 123-00-0987654-3</div>
-                                            <div><strong>Atas Nama:</strong> LSP Sertifikasi Indonesia</div>
-                                        </div>
-                                        <p class="text-muted small mb-0"><i class="fa fa-clock-o me-1"></i> Setelah pembayaran Anda diverifikasi oleh keuangan/sistem, halaman ini akan otomatis dialihkan ke status berikutnya.</p>
+                                            <h6 class="fw-bold mb-3" style="color: #374151;">Metode Pembayaran Transfer Bank:</h6>
+                                            <p class="text-muted small">Silakan transfer sesuai nominal di atas ke rekening resmi LSP berikut:</p>
+                                            <div class="p-3 bg-light rounded-lg border mb-4">
+                                                <div class="mb-2"><strong>Bank:</strong> Bank Mandiri</div>
+                                                <div class="mb-2"><strong>No. Rekening:</strong> 123-00-0987654-3</div>
+                                                <div><strong>Atas Nama:</strong> LSP Sertifikasi Indonesia</div>
+                                            </div>
+                                            <p class="text-muted small mb-0"><i class="fa fa-clock-o me-1"></i> Setelah bukti pembayaran Anda diverifikasi oleh kepanitiaan/sistem, halaman ini akan otomatis dialihkan ke status berikutnya.</p>
+                                        </t>
                                     </div>
                                 </div>
                             </t>

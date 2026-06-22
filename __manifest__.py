@@ -7,8 +7,10 @@
     'author': 'You',
     'website': '',
     'license': 'LGPL-3',
-    'depends': ['base', 'website', 'portal', 'plugins_registrasi'],
+    'depends': ['base', 'website', 'portal', 'plugins_registrasi', 'plugins_sertifikasi'],
     'data': [
+        'data/ir_config_parameter_data.xml',
+        'data/res_company_data.xml',
         'views/auth_templates.xml',
         'views/signup_template.xml',
         'views/student_document_template.xml',

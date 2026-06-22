@@ -41,7 +41,7 @@ class LSPStudentDocumentController(http.Controller):
         document = request.env['lsp.student.document'].sudo().search([
             ('student_id', '=', student.id)
         ], limit=1)
-        success_message = kwargs.get('success') == '1'
+        success_message = kwargs.get('success') == '1' or (document and document.status in ['submitted', 'verified']) or (student and student.state in ['submitted', 'verified'])
         values = self._build_document_template_values(
             student=student,
             document=document,

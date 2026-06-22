@@ -178,9 +178,9 @@ class LSPSignupController(http.Controller):
             
             student = env['lsp.student'].sudo().create(student_data)
             
-            # Authenticate user directly so they do not need to log in manually
-            db_name = request.session.db or 'LSP-ERP'
-            request.session.authenticate(db_name, email, password)
+            # Authenticate user directly so they do not need to log in manually (Odoo 18/19 signature)
+            credential = {'login': email, 'password': password, 'type': 'password'}
+            request.session.authenticate(request.env, credential)
             return request.redirect('/my/registrasi/dokumen')
             
         except ValidationError as e:
