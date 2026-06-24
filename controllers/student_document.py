@@ -92,6 +92,7 @@ class LSPStudentDocumentController(http.Controller):
                     upload=upload,
                     label=requirement['label'],
                     allowed_extensions=requirement['allowed_extensions'],
+                    student=student,
                 )
                 if not valid:
                     errors.append(result)
@@ -170,7 +171,7 @@ class LSPStudentDocumentController(http.Controller):
             'active_step': active_step,
         }
 
-    def _validate_upload(self, upload, label, allowed_extensions):
+    def _validate_upload(self, upload, label, allowed_extensions, student=None):
         filename = (upload.filename or '').strip()
         if not filename:
             return False, '%s tidak valid' % label
@@ -188,13 +189,19 @@ class LSPStudentDocumentController(http.Controller):
         if len(content) > max_bytes:
             return False, '%s melebihi batas %sMB' % (label, self._MAX_UPLOAD_MB)
 
+        if student:
+            nama = (student.full_name or student.email or 'Asesi').split()[0]
+            new_filename = f"{nama}_{label}.{extension}"
+        else:
+            new_filename = filename
+
         return True, {
             'binary': base64.b64encode(content).decode('utf-8'),
-            'filename': filename,
+            'filename': new_filename,
         }
 
     def _get_document_requirements(self):
-        # Semua upload dibatasi hanya PDF.
+        # Semua upload dibatasi hanya PDF kecuali pas foto.
         return [
             {
                 'field': 'raport_1_5_file',
@@ -228,9 +235,9 @@ class LSPStudentDocumentController(http.Controller):
                 'binary_field': 'pas_foto_file',
                 'filename_field': 'pas_foto_filename',
                 'label': 'Pas Foto',
-                'accept': '.pdf',
-                'accept_label': 'PDF',
-                'allowed_extensions': {'pdf'},
+                'accept': '.pdf,.png,.jpg,.jpeg',
+                'accept_label': 'PDF, PNG, JPG',
+                'allowed_extensions': {'pdf', 'png', 'jpg', 'jpeg'},
             },
             {
                 'field': 'asesmen_mandiri_file',
